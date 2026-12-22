@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>《......》 - 交互式诗歌</title>
+    <style>
+        :root {
+            --bg-color: #0f0f13;
+            --text-color: #e0e0e0;
+            --accent-color: #a89f91;
+            --highlight: #d4af37;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+            line-height: 2.2;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 800px;
+            padding: 40px 20px;
+            text-align: center;
+            opacity: 0;
+            animation: fadeIn 2s ease forwards;
+        }
+
+        h1 {
+            font-weight: 300;
+            letter-spacing: 8px;
+            margin-bottom: 50px;
+            color: var(--accent-color);
+            border-bottom: 1px solid #333;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .verse {
+            font-size: 1.15rem;
+            margin-bottom: 40px;
+            white-space: pre-line;
+            text-align: left;
+            text-indent: 2em;
+            color: #ccc;
+        }
+
+        .question {
+            font-size: 1.3rem;
+            margin: 50px 0;
+            font-style: italic;
+            padding-left: 20px;
+            text-align: left;
+        }
+
+        .choices {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            opacity: 0;
+            animation: fadeIn 2s ease 1s forwards;
+        }
+
+        button {
+            background: transparent;
+            border: 1px solid var(--accent-color);
+            color: var(--text-color);
+            padding: 12px 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            letter-spacing: 2px;
+        }
+
+        button:hover {
+            background: var(--accent-color);
+            color: var(--bg-color);
+            box-shadow: 0 0 15px rgba(168, 159, 145, 0.4);
+        }
+
+        .ending {
+            display: none;
+            margin-top: 50px;
+            padding: 30px;
+            border: 1px dashed #444;
+            background: rgba(255,255,255,0.02);
+            text-align: left;
+        }
+
+        .ending h2 {
+            margin-top: 0;
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+        }
+
+        .dialogue {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(0,0,0,0.3);
+            font-size: 0.95rem;
+            color: #aaa;
+        }
+
+        .dialogue span {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .dialogue span:last-child {
+            margin-bottom: 0;
+        }
+
+        /* 结局后的彩蛋提示 */
+        .final-note {
+            display: none; /* 初始隐藏 */
+            margin-top: 40px;
+            font-size: 0.85rem;
+            color: #666;
+            text-align: center;
+            font-style: italic;
+            animation: fadeIn 2s ease 1s forwards; /* 延迟淡入 */
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .restart {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: #666;
+            cursor: pointer;
+            text-decoration: underline;
+            text-align: center;
+        }
+        
+        .restart:hover {
+            color: var(--text-color);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="main-content">
+    <h1>《……》</h1>
+
+    <div class="verse">
+        我到底该如何确认自我，<br>
+        听信镜中自语的虚像吗？<br>
+        <br>
+        又该怎样评判事与物，<br>
+        靠永远浮动的度量吗？<br>
+        <br>
+        在热闹中难以觉察世界，<br>
+        孤独才是我们的联系吗？<br>
+        <br>
+        一杯后的洞见更加深刻，<br>
+        清醒才是取醉的选择吗？<br>
+        <br>
+        人的心脏盛过了鲜血。<br>
+        它还可以轻于鸟羽吗？<br>
+        <br>
+        春的树叶枯死在秋枝。<br>
+        它的结果还是希望吗？<br>
+        <br>
+        婴儿第一句话是哭啼。<br>
+        我的笑容是学成的吗？<br>
+        <br>
+        我的思想有恶意存在。<br>
+        我的善良才是伪饰吗？
+    </div>
+
+    <div class="question">
+        若不承认无解可为答案，<br>
+        诘问才是诘问的结局吗？
+    </div>
+
+    <div class="choices" id="choices">
+        <button onclick="showEnding('end1')">是</button>
+        <button onclick="showEnding('end2')">否</button>
+    </div>
+
+    <div id="end1" class="ending">
+        <h2>End 1: bad end 屈于虚无</h2>
+        <div class="verse">
+ 若不承认无解可为答案，<br>
+        诘问才是诘问的结局吗？<br><br>……<br>
+            若你承认的结局已经到来，<br>
+            此刻你的思索便无意义吗？
+        </div>
+        <p style="color: #888; font-size: 0.9rem;">
+            <strong>达成条件:</strong> 你认同了诘问的结局。面对种种前贤未解，后人未及的叩问时，你放弃了思考，因而你失去了自己的存在。会有人批判地说：“你放弃了自由！”。那什么是自由？他循着教条解释着。好消息是，对你来说，不必去想什么自由的事了，你闭上眼睛。
+        </p>
+    </div>
+
+    <div id="end2" class="ending">
+        <h2>End 2: good end 西西弗斯</h2>
+        <div class="verse">
+ 若不承认无解可为答案，<br>
+        诘问才是诘问的结局吗？<br><br>……<br>
+            若你承认的结局已经到来，<br>
+            此刻你的思索还有意义吗？
+        </div>
+        <p style="color: #888; font-size: 0.9rem;">
+            <strong>达成条件:</strong> 诘问并非结局。<br>
+            面对种种前贤未解，后人未及的叩问时，你仍然选择求索。尽管这看起来毫无意义，但你就是像那个疯子般固执地推着石头，唯一的区别在于，他因受罚不得解脱，而你是自愿地承受。石头最后成为了你的墓碑，但逐渐有人认为你找到了意义。
+        </p>
+        
+        <div class="dialogue">
+            <span>“他为什么总是这样，他是**吧？”</span>
+            <span>“不，你错了，他是幸福的。”</span>
+            <span>“？你口气怎么和他一样奇怪了？所以他这是在做什么？”</span>
+            <span>“这无疑是种殉道。”</span>
+        </div>
+    </div>
+
+    <!-- 结局后的彩蛋提示 -->
+    <div id="final-note" class="final-note">
+        * 标题的省略号，对应着思索。<br>
+    </div>
+
+   <div class="restart" onclick="location.reload()">↻ 重新思考</div>
+</div>
+</div>
+
+<script>
+    function showEnding(endingId) {
+        // 隐藏选择按钮和分歧点问题
+        document.getElementById('choices').style.display = 'none';
+        document.querySelector('.question').style.display = 'none';
+        
+        // 显示对应的结局
+        const ending = document.getElementById(endingId);
+        ending.style.display = 'block';
+        
+        // 显示最终的彩蛋提示
+        document.getElementById('final-note').style.display = 'block';
+
+        // 简单的滚动动画
+        setTimeout(() => {
+            ending.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 100);
+    }
+</script>
+
+</body>
+</html>
